@@ -5,3 +5,6 @@ Thumbs.db
 # source recordings for the README demos (too large for the repo); only the .webp files are committed
 docs/images/*.mp4
 docs/images/*.gif
+
+# development notes: kept locally for reference, not published
+docs/DEVELOPMENT.md
