@@ -113,12 +113,19 @@ ffmpeg -i usedemo02.gif -vf "fps=15,scale=960:-1:flags=lanczos" -c:v libwebp -lo
 3. Push the branch; the user and a colleague test it on the real NAS.
 4. Fast-forward `main` and push.
 
-## Status (2026-10)
+## Publishing (Comfy Registry → ComfyUI Manager)
 
-Done and on `main`: panel, NAS data folder with conflict handling, Refs gallery, RefBook Prompt / Image nodes.
+- Registry node id `refbook` (`[project] name`, **permanent**), publisher `yixuanzona` (same publisher as ComfyUI-ScenePromptViewer), display name `RefBook`.
+- `.github/workflows/publish_action.yml` (the official template) publishes whenever `pyproject.toml` changes on `main`, or by hand from the Actions tab. It needs the repo secret `REGISTRY_ACCESS_TOKEN` (the publisher's API key; the owner keeps it).
+- **New release:** bump `version` in `pyproject.toml` (semver) and push to `main`. Pushing a `pyproject.toml` change publishes, so treat that push as a release.
+- `.comfyignore` keeps the README media (`docs/images/`, `docs/screenshot.jpg`) out of the package.
+
+## Status (2026-11)
+
+Done and on `main`: panel, NAS data folder with conflict handling, Refs gallery, RefBook Prompt / Image nodes, README with demos, Registry publishing setup.
 
 Next:
-- **Publish to ComfyUI Manager** via the Comfy Registry: add `pyproject.toml` (`[project]` name `comfyui-refbook`, version, description, license MIT, `[project.urls]` Repository; `[tool.comfy]` PublisherId, DisplayName). Waiting for the owner's Publisher ID. Optional: a GitHub Action that publishes on version tags.
-- README: demos are in (see [README images](#readme-images)). Install section changes once it's on ComfyUI Manager; a Traditional Chinese README (`README.zh-TW.md`) once the English text is final.
+- Optional: an `Icon` (square, max 400 × 400) / `Banner` (21:9) URL in `[tool.comfy]`.
+- A Traditional Chinese README (`README.zh-TW.md`) once the English text is final.
 - Planned features: search across items and prompts; export / import a project as one file.
 - Old test branches (`phase2-nas`, `refs-gallery`, `refbook-nodes`) are fully merged and can be deleted once nobody is on them.

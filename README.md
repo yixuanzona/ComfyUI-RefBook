@@ -16,6 +16,14 @@ RefBook is a panel, not a node, so it stays on screen whichever workflow you ope
 
 ## Install
 
+In **ComfyUI Manager**, search for **RefBook** and click Install. Or use [comfy-cli](https://docs.comfy.org/comfy-cli/getting-started):
+
+```bash
+comfy node install refbook
+```
+
+Or install it manually:
+
 ```bash
 cd ComfyUI/custom_nodes
 git clone https://github.com/yixuanzona/ComfyUI-RefBook.git

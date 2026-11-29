@@ -1,0 +1,19 @@
+[project]
+name = "refbook"
+description = "A floating reference book for your projects: characters, backgrounds, styles, reference images and prompts in one panel, plus nodes that keep workflows in sync with it."
+version = "1.0.0"
+license = { file = "LICENSE" }
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = ["Operating System :: OS Independent"]
+# No runtime deps beyond what ComfyUI itself provides
+# (Pillow, torch, numpy, aiohttp are all shipped with ComfyUI).
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/yixuanzona/ComfyUI-RefBook"
+Issues = "https://github.com/yixuanzona/ComfyUI-RefBook/issues"
+
+[tool.comfy]
+PublisherId = "yixuanzona"
+DisplayName = "RefBook"
